@@ -1,0 +1,70 @@
+# demo.cir - Demonstration circuit custom DSL file
+# Lines beginning with # are treated as comments, therefore ignored
+# Expected to begin with frequency delcaration, in Hz
+# Followed by circuits of series, parallel or nestled components
+# Units for each component:
+#  frequency: Hertz (Hz)
+#  resistor: Ohms (Ω)
+#  capacitor: Farads (F)
+#  inductor: Henries (H)
+#  non_ideal_resistor parameters:
+#    – dc_resistance: Ohms (Ω)
+#    – parasitic_inductance: Henries (H)
+#    – temperature_coefficient: Ohms per Kelvin (Ω/K)
+#    – reference_temperature: Celsius (°C)
+#  diode parameters:
+#    – saturation_current: Amps (A)
+#    – ideality_factor: dimensionless
+#    – zero_bias_capacitance: Farads (F)
+#    – built_in_potential: Volts (V)
+#    – grading_coefficient: dimensionless
+#    – bias_current: Amps (A)
+#  all temperature values are in Celsius (°C)
+
+# Can contain multiple circuits
+# User can create more .cir files of their choice
+
+# Frequency delcaration
+frequency 1000
+
+# Series circuit demo
+series {
+  resistor 1000
+  capacitor 1e-7
+  inductor 0.01
+}
+
+# Parallel circuit demo
+parallel {
+  resistor 1000
+  capacitor 1e-7
+  inductor 0.01
+}
+
+# Nestled circuit demo
+parallel {
+ series {
+    resistor 1000
+    capacitor 1e-7
+ }
+ series {
+    inductor 0.01
+    resistor 500
+ }
+}
+
+# Series with NIR and Diode
+series {
+  resistor 1000
+  capacitor 1e-7
+  non_ideal_resistor 1000.0 1e-6 0.00392 20.0
+  diode 1e-6 1.0 1e-12 0.7 0.5 1e-3
+}
+
+# Parallel with NIR and Diode
+parallel {
+  resistor 1000
+  capacitor 1e-7
+  non_ideal_resistor 1000.0 1e-6 0.00392 20.0
+  diode 1e-6 1.0 1e-12 0.7 0.5 1e-3
+}
